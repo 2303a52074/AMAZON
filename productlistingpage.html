@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Listings | Amazon Clone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #f2f2f2;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #131921;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #FF9900;
+    }
+
+    .navbar .menu {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    /* Page Title */
+    .page-title {
+      padding: 20px;
+      text-align: center;
+      background-color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .product-card {
+      background-color: #fff;
+      border-radius: 5px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .product-card p.price {
+      font-size: 16px;
+      color: #b12704;
+      margin-bottom: 15px;
+    }
+
+    .product-card button {
+      background-color: #ffd814;
+      border: none;
+      padding: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .product-card button:hover {
+      background-color: #f7ca00;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #232f3e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    @media screen and (max-width: 600px) {
+      .navbar .menu {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="logo">amazon</div>
+    <div class="menu">
+      <div>Hello, Sign In</div>
+      <div>Orders</div>
+      <div>Cart 🛒</div>
+    </div>
+  </div>
+
+  <div class="page-title">All Products</div>
+
+  <div class="product-grid">
+
+    <!-- Product Card 1 -->
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71k5y2VYNSL._AC_UL320_.jpg" alt="Product 1">
+      <h3>Wireless Headphones</h3>
+      <p class="price">$59.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product Card 2 -->
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/81oIGBdkH5L._AC_UL320_.jpg" alt="Product 2">
+      <h3>Stylish Backpack</h3>
+      <p class="price">$39.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product Card 3 -->
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/81r%2B3c%2BM5-L._AC_UL320_.jpg" alt="Product 3">
+      <h3>Blender for Kitchen</h3>
+      <p class="price">$89.00</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product Card 4 -->
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71Rw5u3wHXL._AC_UL320_.jpg" alt="Product 4">
+      <h3>Face Cream</h3>
+      <p class="price">$19.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product Card 5 -->
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61D6I9VwEQL._AC_UL320_.jpg" alt="Product 5">
+      <h3>Smartphone Stand</h3>
+      <p class="price">$9.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Product Card 6 -->
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/61O77W%2Bu3eL._AC_UL320_.jpg" alt="Product 6">
+      <h3>Gaming Mouse</h3>
+      <p class="price">$25.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2025 Amazon Clone | All rights reserved</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amazon Clone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+    body {
+      background-color: #EAEDED;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #131921;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #FF9900;
+    }
+
+    .navbar .search-bar input {
+      width: 400px;
+      padding: 8px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .navbar .search-bar button {
+      padding: 8px 12px;
+      border: none;
+      background-color: #febd69;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .navbar .menu {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background-image: url('https://m.media-amazon.com/images/I/61DUO0NqyyL._SX3000_.jpg');
+      background-size: cover;
+      height: 350px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .category {
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .category img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+    }
+
+    .category h3 {
+      margin: 10px 0;
+    }
+
+    .footer {
+      background-color: #232f3e;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">amazon</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search Amazon">
+      <button>Search</button>
+    </div>
+    <div class="menu">
+      <div>Hello, Sign In</div>
+      <div>Returns & Orders</div>
+      <div>Cart 🛒</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Welcome to Amazon</h1>
+  </div>
+
+  <div class="categories">
+    <div class="category">
+      <h3>Electronics</h3>
+      <img src="https://m.media-amazon.com/images/I/71k5y2VYNSL._AC_UL320_.jpg" alt="Electronics">
+    </div>
+    <div class="category">
+      <h3>Fashion</h3>
+      <img src="https://m.media-amazon.com/images/I/81oIGBdkH5L._AC_UL320_.jpg" alt="Fashion">
+    </div>
+    <div class="category">
+      <h3>Home & Kitchen</h3>
+      <img src="https://m.media-amazon.com/images/I/81r%2B3c%2BM5-L._AC_UL320_.jpg" alt="Home">
+    </div>
+    <div class="category">
+      <h3>Beauty</h3>
+      <img src="https://m.media-amazon.com/images/I/71Rw5u3wHXL._AC_UL320_.jpg" alt="Beauty">
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2025 Amazon Clone | For Educational Purposes Only</p>
+  </div>
+
+</body>
+</html>

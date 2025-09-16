@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopping Cart | Amazon Clone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    .navbar {
+      background-color: #131921;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #FF9900;
+    }
+
+    h1 {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .cart-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 15px;
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .item-details {
+      flex: 2;
+      padding: 0 20px;
+    }
+
+    .item-details h3 {
+      font-size: 18px;
+    }
+
+    .price {
+      font-size: 18px;
+      color: #b12704;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quantity-control button {
+      padding: 5px 10px;
+      background-color: #ddd;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .remove-btn {
+      background-color: #e53935;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .summary {
+      margin-top: 30px;
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .checkout-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #FFD814;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background-color: #f7ca00;
+    }
+
+    .footer {
+      background-color: #232f3e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">amazon</div>
+    <div>Shopping Cart</div>
+  </div>
+
+  <h1>Your Shopping Cart</h1>
+
+  <div class="cart-container" id="cart">
+
+    <!-- Example Cart Item -->
+    <div class="cart-item" data-price="59.99">
+      <img src="https://m.media-amazon.com/images/I/71k5y2VYNSL._AC_UL320_.jpg" alt="Headphones" />
+      <div class="item-details">
+        <h3>Wireless Headphones</h3>
+        <p class="price">$59.99</p>
+      </div>
+      <div class="quantity-control">
+        <button onclick="changeQuantity(this, -1)">−</button>
+        <span class="quantity">1</span>
+        <button onclick="changeQuantity(this, 1)">+</button>
+      </div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <div class="cart-item" data-price="25.99">
+      <img src="https://m.media-amazon.com/images/I/61O77W%2Bu3eL._AC_UL320_.jpg" alt="Mouse" />
+      <div class="item-details">
+        <h3>Gaming Mouse</h3>
+        <p class="price">$25.99</p>
+      </div>
+      <div class="quantity-control">
+        <button onclick="changeQuantity(this, -1)">−</button>
+        <span class="quantity">2</span>
+        <button onclick="changeQuantity(this, 1)">+</button>
+      </div>
+      <button class="remove-btn" onclick="removeItem(this)">Remove</button>
+    </div>
+
+    <!-- Total Summary -->
+    <div class="summary">
+      Total: $<span id="total">0.00</span>
+      <br>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2025 Amazon Clone | All rights reserved</p>
+  </div>
+
+  <script>
+    function updateTotal() {
+      const cartItems = document.querySelectorAll('.cart-item');
+      let total = 0;
+
+      cartItems.forEach(item => {
+        const price = parseFloat(item.getAttribute('data-price'));
+        const quantity = parseInt(item.querySelector('.quantity').innerText);
+        total += price * quantity;
+      });
+
+      document.getElementById('total').innerText = total.toFixed(2);
+    }
+
+    function changeQuantity(button, delta) {
+      const quantityElem = button.parentElement.querySelector('.quantity');
+      let quantity = parseInt(quantityElem.innerText);
+      quantity += delta;
+
+      if (quantity < 1) quantity = 1;
+      quantityElem.innerText = quantity;
+      updateTotal();
+    }
+
+    function removeItem(button) {
+      const item = button.closest('.cart-item');
+      item.remove();
+      updateTotal();
+    }
+
+    // Initial calculation
+    updateTotal();
+  </script>
+
+</body>
+</html>
